@@ -63,19 +63,17 @@ p{margin:0 0 .8em}
 /* controls */
 .controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:22px 0 14px}
 .seg{display:inline-flex;border:2px solid var(--hill);border-radius:999px;overflow:hidden}
-.seg button{font:inherit;border:0;background:var(--paper);color:var(--hill);padding:8px 18px;cursor:pointer;font-weight:700}
+.seg button{font:inherit;border:0;background:var(--paper);color:var(--hill);padding:8px 14px;cursor:pointer;font-weight:700}
 .seg button[aria-pressed="true"]{background:var(--hill);color:#fff}
 .ctl-label{font-weight:700;margin-right:8px}
-.fly{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.fly span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.fly input[type=number]{width:68px;font:inherit;padding:6px 8px;border:1px solid #9fb3a8;border-radius:8px}
-.fly input[type=checkbox]{width:20px;height:20px;accent-color:var(--hill)}
 
 /* route picker */
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
 .pick{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 .pick b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1}
 .pick span{display:block;font-size:.85rem;color:var(--soft);margin-top:4px}
+.pick em{font-style:normal;font-size:.8rem;font-weight:700;color:var(--padi);margin-top:2px}
+.pick[aria-pressed="true"] em{color:#d6ecb7}
 .pick .pp{font-weight:700;color:var(--ink);font-size:.95rem}
 .pick[aria-pressed="true"]{border-color:var(--hill);background:var(--hill);color:#fff}
 .pick[aria-pressed="true"] span,.pick[aria-pressed="true"] .pp{color:#fff}
@@ -153,7 +151,7 @@ footer a{color:#fff}
 footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
 .noimg img{display:none}
 
-@media(max-width:480px){.facts{grid-template-columns:1fr 1fr}.price{text-align:left}}
+@media(max-width:480px){.facts{grid-template-columns:1fr 1fr}.price{text-align:left}.linemap li{font-size:.78rem}.linemap small{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
   body{background:#fff;font-size:12pt}
@@ -169,12 +167,12 @@ footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
 <header class="hero" id="top">
   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise%20at%20a%20paddy%20Field.jpg?width=1600" alt="Sunrise over a padi field near Kuala Kedah" onerror="this.remove()">
   <div class="wrap">
-    <h1>Seven days in rural Malaysia</h1>
-    <p>Slow mornings, a long train ride north, kampung food and time together.</p>
+    <h1>Rural Malaysia by train</h1>
+    <p>Slow mornings, kampung food and time together. Trips from four to eight days, with no flights and no busy cities.</p>
     <dl class="facts">
       <div><dt>When</dt><dd>December 2026</dd></div>
-      <div><dt>Length</dt><dd>7 days, 6 nights</dd></div>
-      <div><dt>Target</dt><dd>S$500 each</dd></div>
+      <div><dt>Length</dt><dd>4 to 8 days</dd></div>
+      <div><dt>Target</dt><dd>S$71 a day each</dd></div>
     </dl>
   </div>
 </header>
@@ -193,23 +191,25 @@ footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
 
   <div class="notice" role="note">
     <strong>Check the weather before paying for anything</strong>
-    <p>December is monsoon season. The north-west usually gets less rain than the east coast, but Perlis and Kedah flooded in late November 2025 and again in October 2026. Nothing on this page is booked, and no route is safe to confirm without checking the forecast for our dates.</p>
+    <p>December is monsoon season. The north-west usually gets less rain than the east coast, but Perlis and Kedah flooded in late November 2025 and again in October 2026. In the south, Kluang and Segamat had severe rain warnings and floods in December 2025. Nothing on this page is booked, and no route is safe to confirm without checking the forecast for our dates.</p>
   </div>
 
   <section class="band" id="routes">
     <h2>Choose a route</h2>
-    <p class="lead">Seven options. All start with the train from Johor Bahru to Perlis. Pick a family size, then tap a route to see the days, the cost and where we would stay.</p>
+    <p class="lead">Fourteen options by train and coach only. The short ones stay in the south. The long ones go north, some with one night beside the station in Kuala Lumpur to break the ride. Pick a trip length and a family size, then tap a route.</p>
 
     <div class="controls">
       <div><span class="ctl-label" id="sizeLabel">Travellers</span>
         <span class="seg" role="group" aria-labelledby="sizeLabel" id="size"></span>
       </div>
-      <div class="fly" id="flyWrap"><label><span><input type="checkbox" id="fly"> Fly home from Penang</span></label><span>adds S$ <input type="number" id="flyAmt" min="0" step="10" value="90" inputmode="numeric" aria-label="Extra cost per person for the flight home"> each</span></div>
+      <div><span class="ctl-label" id="lenLabel">Days</span>
+        <span class="seg" role="group" aria-labelledby="lenLabel" id="len"></span>
+      </div>
     </div>
 
     <div class="picker" id="picker" role="group" aria-label="Routes"></div>
     <article class="route" id="route" aria-live="polite"></article>
-    <p class="small" style="margin-top:12px">Costs are rough estimates in Singapore dollars and are not quotes. They cover six nights, meals, transport, activities and a reserve that includes basic travel insurance. Shopping is not included. The flight amount is a placeholder, so change it once we have a real fare.</p>
+    <p class="small" style="margin-top:12px">Costs are rough estimates in Singapore dollars and are not quotes. They cover six nights, meals, transport, activities and a reserve that includes basic travel insurance. Shopping is not included. The target grows with the trip: S$500 for seven days, which is about S$71 a day each.</p>
   </section>
 
   <section class="band" id="places">
@@ -223,21 +223,26 @@ footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
     <div class="transport">
       <figure id="trainFig"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/ETS%205.jpg?width=900" alt="A KTM ETS train leaving a station" onerror="this.parentNode.classList.add('noimg')"></figure>
       <div>
-        <h3>Johor Bahru to Arau, direct</h3>
+        <h3>How long the rides are</h3>
         <table class="timetable">
           <tbody>
-            <tr><td>ETS Gold</td><td>JB Sentral 07:35, Arau 17:34</td></tr>
-            <tr><td>ETS Platinum</td><td>JB Sentral 11:25, Arau 20:43</td></tr>
+            <tr><td>JB Sentral to Kluang</td><td>about 1 hour</td></tr>
+            <tr><td>JB Sentral to Seremban</td><td>about 3 hours</td></tr>
+            <tr><td>JB Sentral to KL Sentral</td><td>about 4 hours 30 minutes</td></tr>
+            <tr><td>KL Sentral to Arau</td><td>about 5 hours</td></tr>
+            <tr><td>JB Sentral to Arau, direct</td><td>9 hours 30 minutes to 10 hours</td></tr>
           </tbody>
         </table>
-        <p class="small" style="margin-top:8px">Times from the timetable published in February 2026. Listed adult fares are about RM155 to RM185 (Gold) and RM200 to RM235 (Platinum). A new timetable starts on 1 January 2027, so confirm on the KTMB site before booking.</p>
+        <p class="small" style="margin-top:8px">Two direct trains a day run from JB Sentral to Arau. Under the February 2026 timetable they left at 07:35 and 11:25. KTMB adjusted the southern times in June 2026 and a new timetable starts on 1 January 2027, so read the current PDF before booking. Listed adult fares to Arau were about RM155 to RM235. KL Sentral to Arau was about RM73 to RM108.</p>
         <ul class="plain">
-          <li>The 07:35 train means crossing the Causeway before dawn or sleeping in Johor Bahru the night before. The 11:25 is easier but reaches Arau after dark.</li>
+          <li><strong>Breaking the ride north.</strong> Sleep one night beside KL Sentral, then take a morning train and reach Arau in daylight. The hotels listed are a short walk from the platforms, so there is no need to go into the city.</li>
+          <li><strong>A meal stop on the same day.</strong> This needs two separate tickets and a later train from KL Sentral, which reaches Arau late in the evening. The mall above the station has plenty of halal food. ETS trains also sell meals on board.</li>
+          <li><strong>A rural break.</strong> Option N stops for two nights at Seri Menanti. The same direct train from Johor Bahru calls at Seremban, so the onward ride to Arau is about seven hours.</li>
           <li>ETS seats sell out in school holidays. Book all seats together in one booking.</li>
           <li>Arau, Alor Setar, Gurun, Bukit Mertajam and Butterworth are linked by KTM Komuter trains. These are cheap and have no reserved seats.</li>
-          <li>Going home from Penang: overnight coach, ETS from Butterworth to JB Sentral, or a flight of about 1 hour 25 minutes. December is the most expensive month to fly.</li>
+          <li>Going home from Penang: ETS from Butterworth to JB Sentral, or an overnight coach.</li>
         </ul>
-        <p class="links" style="margin-top:14px"><a href="https://www.ktmb.com.my/">KTMB tickets</a><a href="https://www.easybook.com/">Coach tickets</a><a href="https://www.google.com/travel/flights?q=flights%20from%20Penang%20to%20Singapore">Penang to Singapore flights</a><a href="https://www.langkawiferryline.com/">Langkawi ferry</a></p>
+        <p class="links" style="margin-top:14px"><a href="https://www.ktmb.com.my/">KTMB tickets</a><a href="https://www.ktmb.com.my/assets/pdf/2026/Jadual%20Tren%20ETS%201%20Jun%202026.pdf">ETS timetable PDF, June 2026</a><a href="https://www.easybook.com/">Coach tickets</a></p>
       </div>
     </div>
   </section>
@@ -284,7 +289,7 @@ const PLACES = {
       {n:'The Peridi Villa',w:'Gunung Keriang, Alor Setar',c:'Airbnb villa near the hill. Likely to cost more than a homestay, so compare against the budget.',u:airbnb('Gunung Keriang, Alor Setar'),l:'Airbnb search'}
     ]},
   balik:{name:'Balik Pulau',sub:'The quiet side of Penang island',photo:'Balik Pulau in George Town, Penang.jpg',by:'HundenvonPenang',alt:'Balik Pulau seen from the air, with hills and orchards',q:'Balik Pulau Penang Malaysia',
-    text:'Orchards, fishing villages, Pantai Malindo, farm visits and nutmeg juice. It is about 15 km from Penang airport, which helps if we fly home.',
+    text:'Orchards, fishing villages, Pantai Malindo, farm visits and nutmeg juice. The quiet end of the island, well away from George Town.',
     stays:[
       {n:'Nature Fruit Farm, Private Estate',w:'Hillside above Balik Pulau',c:'Working fruit farm with family rooms and a guest score of about 9 on Booking.com. It rents rooms, not one whole house, so count rooms and check the access road.',u:'https://www.booking.com/hotel/my/nature-fruit-farm-resort.html',l:'Booking.com listing'},
       {n:'Penang Woon Homestay',w:'Balik Pulau',c:'Whole semi-detached house on Airbnb with 7 bedrooms and 5 bathrooms. Room for all 8 without sharing floors.',u:'https://www.airbnb.com/rooms/14944926',l:'Airbnb listing'},
@@ -314,36 +319,77 @@ const PLACES = {
       {n:'Dudu Guest House',w:'Taman Raja Perempuan, under 1 km from Ubudiah Mosque',c:'Four-bedroom holiday home with a garden. Walking distance to the mosque.',u:'https://www.booking.com/hotel/my/dudu-homestay.html',l:'Booking.com listing'},
       {n:'BV Homestay',w:'Kuala Kangsar',c:'Whole house on Airbnb: 4 bedrooms, 3 bathrooms, up to 10 guests, but only 3 beds listed.',u:'https://www.airbnb.com/rooms/23313538',l:'Airbnb listing'}
     ]},
-  langkawi:{name:'Langkawi',sub:'Optional island ending',photo:'Tanjung Rhu Beach.jpg',by:'Tim Parkinson',alt:'Tanjung Rhu beach, Langkawi',q:'Tanjung Rhu Langkawi Malaysia',
-    text:'Tanjung Rhu beach, the Ulu Melaka countryside and an optional mangrove tour. Confirm the ferry and the flight home before booking a room.',
+  kluang:{name:'Kluang',sub:'Farm country in central Johor',photo:'Kluang - view towards Gunung Lambak May 2024.jpg',by:'Dominic Nelson',alt:'Kluang town with Gunung Lambak behind',q:'Kluang Johor Malaysia',
+    text:'Working farms with animal feeding and farm tours, an organic park, and coffee and toast at the old station café. Only about an hour by train from Johor Bahru. Kluang had severe rain warnings in December 2025, so check the forecast.',
     stays:[
-      {n:'No named stay yet',w:'North of the island, near Tanjung Rhu or Ulu Melaka',c:'Not researched in detail because this route is over budget. Search for a family villa with 3 bedrooms.',u:booking('Tanjung Rhu Langkawi'),l:'Booking.com search'}
+      {n:'UK Farm Agro Resort',w:'KM13 Jalan Batu Pahat, about 20 km from Kluang station',c:'Longhouse chalets on a goat and sheep farm, from about RM150 a night per chalet. Halal dining is listed. Guest scores are mixed, around 7 out of 10, so read recent reviews.',u:'https://www.booking.com/hotel/my/uk-agro-resort.html',l:'Booking.com listing'},
+      {n:'Coco Homestay Kluang',w:'Kluang, about 3 km from the station',c:'Semi-detached house on Airbnb, quieter than a hotel and close to food. Confirm bedrooms for our number.',u:'https://www.airbnb.com/rooms/39656124',l:'Airbnb listing'}
+    ]},
+  menanti:{name:'Seri Menanti',sub:'Royal village in Negeri Sembilan',photo:'Istana Seri Menanti Negeri Sembilan.jpg',by:'Adhmi',alt:'The old timber palace at Seri Menanti',q:'Seri Menanti Kuala Pilah Negeri Sembilan',
+    text:'A quiet royal village with a timber palace that is now a museum, a royal mosque and Minangkabau-style kampung houses. It is 33 km from Seremban station by van. Kuala Pilah town is 14 km away for food.',
+    stays:[
+      {n:'Laman Tamara',w:'Seri Menanti',c:'Whole heritage villa with a pool on Airbnb: 5 bedrooms, 9 beds, up to 15 guests, rated 4.86 from over 270 reviews. Fits all 8. Likely the dearest stay on this page, so check the price first.',u:'https://airbnb.com/h/lamantamara',l:'Airbnb listing'},
+      {n:'Banglo Fucida',w:'Seri Menanti',c:'Kampung bungalow on Airbnb for up to 14 guests. A cheaper alternative to compare.',u:'https://www.airbnb.com/rooms/28205717',l:'Airbnb listing'}
+    ]},
+  coast:{name:'Melaka coast',sub:'Pengkalan Balak and Tanjung Bidara',photo:'Tanjung Bidara Beach.JPG',by:'Chongkian',alt:'Tanjung Bidara beach',q:'Pengkalan Balak Masjid Tanah Melaka',
+    text:'Fishing villages and a long, shaded beach, far from Melaka city. The turtle conservation centre at Padang Kemunting has a gallery and a turtle pool. Quietest on weekdays. Reached by van from Pulau Sebang (Tampin) station.',
+    stays:[
+      {n:'Sea View Kampong Style Homestay',w:'Kampung Padang Kemunting, Pengkalan Balak',c:'Kampung-style house right on the beach. Ask how many it sleeps.',u:booking('Sea View Kampong Style Homestay Pengkalan Balak'),l:'Booking.com search'},
+      {n:'Mutiara Chalet',w:'Kampung Balik Batu, Tanjung Bidara',c:'Beachfront houses with sea views and a barbecue area. Popular with families on Booking.com.',u:booking('Mutiara Chalet Tanjung Bidara Melaka'),l:'Booking.com search'},
+      {n:'Fuga Village',w:'Padang Kemunting, beside the turtle centre',c:'Beach chalets on Airbnb. Several small units, so a group of 7 or 8 needs more than one.',u:'https://www.airbnb.com/rooms/5312664',l:'Airbnb listing'}
+    ]},
+  kl:{name:'Kuala Lumpur',short:'KL',sub:'One night beside the station only',photo:'Kuala Lumpur Sentral Station (KL Sentral).jpg',by:'Ombrewan',alt:'KL Sentral station',q:'KL Sentral Kuala Lumpur',
+    text:'Only used to break the long ride north. Both hotels are a few minutes on foot from KL Sentral, so we arrive, eat nearby, sleep and take a morning train. No sightseeing is planned.',
+    stays:[
+      {n:'Hotel Sentral KL',w:'Jalan Thambypillai, Brickfields, 2 minutes from KL Sentral',c:'Basic hotel with family rooms. Recent average rate on Agoda was about RM114 a room. We would need two or three rooms.',u:'https://www.booking.com/hotel/my/sentral-kuala-lumpur.html',l:'Booking.com listing'},
+      {n:'City Central Hotel',w:'Jalan Tun Sambanthan, Brickfields, beside NU Sentral mall',c:'Family rooms, about 4 minutes on foot from the station.',u:'https://www.agoda.com/city-central-hotel-kl-sentral/hotel/kuala-lumpur-my.html',l:'Agoda listing'}
     ]}
 };
 
 /* cost per person: transport, food, activities, reserve. Then shared: accommodation, local vans (5 travellers; 7 or 8 add 20%). */
 const ROUTES = [
-  {id:'a',tag:'First choice in the earlier draft',name:'Countryside and farm stay',stops:[['perlis',2],['kedah',1],['balik',3]],cost:[125,95,25,40,650,400],end:'penang',
+  {id:'a',d:7,tag:'First choice in the earlier draft',name:'Countryside and farm stay',stops:[['perlis',2],['kedah',1],['balik',3]],cost:[125,95,25,40,650,400],
    view:'Good mix, and three nights at the end to rest. The single night in Kedah means packing up two mornings in a row, which is tiring with 7 or 8 people.',
-   days:['Cross to Johor Bahru, then the direct ETS to Arau. Transfer to the homestay.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Komuter from Arau to Alor Setar. Walk at the foot of Gunung Keriang.','Komuter to Butterworth, then a van over the bridge to Balik Pulau.','Farm visit, village walk and local food.','Free day at the house. Pantai Malindo if the weather is kind.','Coach or train home, or fly from Penang.']},
-  {id:'g',tag:'New suggestion',name:'Two bases, fewer moves',stops:[['perlis',3],['balik',3]],cost:[120,95,25,40,620,330],end:'penang',
+   days:['Cross to Johor Bahru, then the direct ETS to Arau. Transfer to the homestay.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Komuter from Arau to Alor Setar. Walk at the foot of Gunung Keriang.','Komuter to Butterworth, then a van over the bridge to Balik Pulau.','Farm visit, village walk and local food.','Free day at the house. Pantai Malindo if the weather is kind.','ETS from Butterworth to Johor Bahru, or an overnight coach.']},
+  {id:'g',d:7,tag:'New suggestion',name:'Two bases, fewer moves',stops:[['perlis',3],['balik',3]],cost:[120,95,25,40,620,330],
    view:'My suggestion for a group of 7 or 8, or if grandparents or small children are coming. Only one move in the middle of the week, and the lowest van cost. The trade-off is that Kedah is seen from the train window only.',
-   days:['Cross to Johor Bahru, then the direct ETS to Arau. Transfer to the homestay.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Slow day: morning walk through the padi fields, Kangar market, laksa Perlis.','One Komuter ride from Arau to Butterworth, then a van to Balik Pulau.','Farm visit, village walk and local food.','Free day at the house. Pantai Malindo if the weather is kind.','Coach or train home, or fly from Penang.']},
-  {id:'e',tag:'Balanced',name:'Classic countryside trio',stops:[['perlis',2],['kedah',2],['balik',2]],cost:[125,95,25,40,600,400],end:'penang',
+   days:['Cross to Johor Bahru, then the direct ETS to Arau. Transfer to the homestay.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Slow day: morning walk through the padi fields, Kangar market, laksa Perlis.','One Komuter ride from Arau to Butterworth, then a van to Balik Pulau.','Farm visit, village walk and local food.','Free day at the house. Pantai Malindo if the weather is kind.','ETS from Butterworth to Johor Bahru, or an overnight coach.']},
+  {id:'e',d:7,tag:'Balanced',name:'Classic countryside trio',stops:[['perlis',2],['kedah',2],['balik',2]],cost:[125,95,25,40,600,400],
    view:'The most even pace of the three-stop routes. Two nights everywhere, so nobody unpacks for one night only.',
-   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Perlis countryside and food.','Komuter to Alor Setar. Settle into a rural homestay.','Paddy Museum and village sightseeing.','Komuter to Butterworth, then a van to Balik Pulau.','Farm visit and beach walk.','Coach or train home, or fly from Penang.']},
-  {id:'c',tag:'Simplest by rail',name:'Mainland railway holiday',stops:[['perlis',2],['bm',2],['kk',2]],cost:[120,95,25,40,570,350],end:'rail',
+   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Perlis countryside and food.','Komuter to Alor Setar. Settle into a rural homestay.','Paddy Museum and village sightseeing.','Komuter to Butterworth, then a van to Balik Pulau.','Farm visit and beach walk.','ETS from Butterworth to Johor Bahru, or an overnight coach.']},
+  {id:'c',d:7,tag:'Simplest by rail',name:'Mainland railway holiday',stops:[['perlis',2],['bm',2],['kk',2]],cost:[120,95,25,40,570,350],
    view:'The cheapest route and the least time in vans. It also shortens the trip home, because Kuala Kangsar is further south on the same line. No stay is confirmed yet for Bukit Mertajam.',
    days:['Cross to Johor Bahru, then the direct ETS to Arau.','Perlis lake views and a kampung lunch.','Komuter to Bukit Mertajam. Countryside stay.','Kampung Agong, or a forest walk if it is dry.','Train to Kuala Kangsar. Ubudiah Mosque and Sayong pottery.','Village sightseeing and rest.','ETS towards Johor Bahru, then the bus to Singapore.']},
-  {id:'b',tag:'Depends on the weather',name:'Mountains and hot springs',stops:[['perlis',2],['baling',2],['balik',2]],cost:[125,95,30,45,620,550],end:'penang',
+  {id:'b',d:7,tag:'Depends on the weather',name:'Mountains and hot springs',stops:[['perlis',2],['baling',2],['balik',2]],cost:[125,95,30,45,620,550],
    view:'The best scenery, but Baling has no railway and has appeared in recent flood reports. Costs go above the target for 5 travellers because of the long van hire.',
-   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Perlis countryside and museum.','Private van to Baling. Settle in.','Ulu Legong hot springs if open. Scenic drive.','Van to Balik Pulau over the bridge.','Orchards and a quiet day at the house.','Coach or train home, or fly from Penang.']},
-  {id:'d',tag:'Depends on the weather',name:'Coast and mountain views',stops:[['perlis',2],['yan',2],['balik',2]],cost:[125,95,25,45,620,450],end:'penang',
+   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Perlis countryside and museum.','Private van to Baling. Settle in.','Ulu Legong hot springs if open. Scenic drive.','Van to Balik Pulau over the bridge.','Orchards and a quiet day at the house.','ETS from Butterworth to Johor Bahru, or an overnight coach.']},
+  {id:'d',d:7,tag:'Depends on the weather',name:'Coast and mountain views',stops:[['perlis',2],['yan',2],['balik',2]],cost:[125,95,25,45,620,450],
    view:'Sea and mountain in one stop. Yan had relief centres open in October 2026, so only choose this if the week before looks dry.',
-   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Explore the Perlis countryside.','Komuter to Gurun, then a van to Yan.','Coastal villages and seafood. Keep away from streams.','Van to Gurun, Komuter to Butterworth, van to Balik Pulau.','Farm visit and rest at the house.','Coach or train home, or fly from Penang.']},
-  {id:'f',tag:'Original idea, kept to compare',name:'Countryside and island',stops:[['kedah',2],['perlis',2],['langkawi',2]],cost:[170,95,35,50,750,420],end:'flight',
-   view:'Over the S$500 target at every family size, and the plan depends on a ferry and a direct flight that are both unconfirmed. I would drop this one unless the island matters most.',
-   days:['Cross to Johor Bahru, then the direct ETS to Alor Setar.','Kedah countryside.','Komuter to Arau. Perlis homestay.','Lake views and local food.','Van to Kuala Perlis, then the ferry to Langkawi.','Beach, and the cable car if the weather allows.','Direct flight to Singapore if one is available.']}
+   days:['Cross to Johor Bahru, then the direct ETS to Arau.','Explore the Perlis countryside.','Komuter to Gurun, then a van to Yan.','Coastal villages and seafood. Keep away from streams.','Van to Gurun, Komuter to Butterworth, van to Balik Pulau.','Farm visit and rest at the house.','ETS from Butterworth to Johor Bahru, or an overnight coach.']},
+  {id:'h',d:4,tag:'Short and close',name:'Kluang farm break',stops:[['kluang',3]],cost:[35,55,30,25,280,200],
+   view:'The easiest trip on the page: about an hour on the train and one base. Good with young children. The risk is the weather, because Kluang sits in the part of Johor that floods in December.',
+   days:['Cross to Johor Bahru, then the ETS to Kluang. Coffee and toast at the station café, then a van to the farm.','Farm day: animal feeding, farm tour and the evening activities.','Zenxin Organic Park in the morning. Gunung Lambak foothill walk if it is dry.','Slow breakfast, train back to Johor Bahru and home.']},
+  {id:'i',d:4,tag:'Short and quiet',name:'Royal kampung stay',stops:[['menanti',3]],cost:[45,55,15,25,420,180],
+   view:'My pick for four days. One house for the whole family, very little traffic and a real village around it. The cost depends on the villa price, which I have not checked.',
+   days:['Cross to Johor Bahru, then the ETS to Seremban. Van to Seri Menanti.','Old palace museum, royal mosque and a walk through the kampung.','Kuala Pilah for lunch. Ulu Bendul park if it is dry. Afternoon by the pool.','Van to Seremban, train to Johor Bahru and home.']},
+  {id:'j',d:5,tag:'Village and beach',name:'Palace and coast',stops:[['menanti',2],['coast',2]],cost:[45,70,15,30,480,260],
+   view:'Two very different places with one van transfer between them. Both are quiet on weekdays, so try to place the beach nights between Monday and Thursday.',
+   days:['Cross to Johor Bahru, then the ETS to Seremban. Van to Seri Menanti.','Old palace museum, royal mosque and kampung walk.','Van to the Melaka coast. Afternoon on the beach.','Turtle conservation centre, fishing village and grilled fish.','Van to Pulau Sebang (Tampin), train to Johor Bahru and home.']},
+  {id:'k',d:5,tag:'Farm and beach',name:'Farm and coast',stops:[['kluang',2],['coast',2]],cost:[45,70,30,30,440,300],
+   view:'The most child-friendly five days. Check that the train chosen for day 3 stops at both Kluang and Pulau Sebang, because not every ETS does.',
+   days:['Cross to Johor Bahru, then the ETS to Kluang. Van to the farm.','Farm day and Zenxin Organic Park.','Train from Kluang to Pulau Sebang (Tampin), then a van to the coast.','Beach, turtle conservation centre and seafood.','Van to Pulau Sebang, train to Johor Bahru and home.']},
+  {id:'l',d:6,tag:'North with a night in KL',name:'North, broken in two',stops:[['kl',1],['perlis',2],['balik',2]],cost:[130,82,22,35,550,300],
+   view:'The north without the ten-hour train day. It comes out a little over the six-day target for 5 travellers because of the hotel rooms in Kuala Lumpur. The ride home on day 6 is still about nine hours.',
+   days:['Cross to Johor Bahru, then the ETS to KL Sentral. Dinner near the station and an early night.','Morning ETS from KL Sentral to Arau, arriving in the afternoon.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Komuter to Butterworth, then a van to Balik Pulau.','Farm visit, village walk and local food.','ETS from Butterworth to Johor Bahru, then home.']},
+  {id:'o',d:6,tag:'All in the south',name:'Southern loop',stops:[['kluang',2],['menanti',2],['coast',1]],cost:[50,82,35,35,590,420],
+   view:'Three stops with short train rides between them. The single night at the coast is a taster only. If that feels rushed, Option J or K does the coast properly.',
+   days:['Cross to Johor Bahru, then the ETS to Kluang. Van to the farm.','Farm day and Zenxin Organic Park.','Train to Seremban, then a van to Seri Menanti.','Old palace museum, royal mosque and kampung walk.','Van to the Melaka coast. Beach and seafood.','Van to Pulau Sebang (Tampin), train to Johor Bahru and home.']},
+  {id:'m',d:8,tag:'Slowest pace',name:'Slow north',stops:[['kl',1],['perlis',2],['kedah',2],['balik',2]],cost:[135,108,28,45,750,400],
+   view:'The full northern trip with a night in Kuala Lumpur to break the ride and two nights everywhere else. The best choice if we have eight days and nobody wants a long train day at the start.',
+   days:['Cross to Johor Bahru, then the ETS to KL Sentral. Dinner near the station.','Morning ETS from KL Sentral to Arau.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Komuter to Alor Setar. Settle into a rural homestay.','Paddy Museum and a walk at the foot of Gunung Keriang.','Komuter to Butterworth, then a van to Balik Pulau.','Farm visit, village walk and a quiet afternoon.','ETS from Butterworth to Johor Bahru, then home.']},
+  {id:'n',d:8,tag:'South and north together',name:'Village break, then north',stops:[['menanti',2],['perlis',2],['balik',3]],cost:[135,108,28,45,810,480],
+   view:'No city at all. The ride north is split into three hours and seven hours, with two nights in a kampung between them. Slightly over the eight-day target for 5 travellers.',
+   days:['Cross to Johor Bahru, then the ETS to Seremban. Van to Seri Menanti.','Old palace museum, royal mosque and kampung walk.','Van to Seremban, then the direct ETS to Arau.','Timah Tasoh viewpoint, Kota Kayang Museum, seafood at Kuala Perlis.','Komuter to Butterworth, then a van to Balik Pulau.','Farm visit, village walk and local food.','Free day at the house. Pantai Malindo if the weather is kind.','ETS from Butterworth to Johor Bahru, then home.']}
 ];
 
 const CHECKS = [
@@ -367,31 +413,34 @@ const fmt = x=>'S$'+Math.round(x).toLocaleString('en-SG');
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 let n = store.get('n',5);
-let current = (location.hash.match(/^#route-([a-g])$/)||[])[1] || store.get('route','a');
+let len = store.get('len','all');
+let current = (location.hash.match(/^#route-([a-o])$/)||[])[1] || store.get('route','a');
 if(!ROUTES.some(r=>r.id===current)) current='a';
+ROUTES.sort((x,y)=>x.d-y.d);
+const target = r=>Math.round(500/7*r.d/5)*5;
+const nm = k=>PLACES[k].short||PLACES[k].name;
+const shown = ()=>ROUTES.filter(r=>len==='all'||r.d===len);
 
 function totals(r){
   const v = r.cost.map((x,i)=> i<4 ? x*n : Math.round(x*(n>5?1.2:1)));
-  const fly = r.end==='penang' && $('fly').checked ? (+$('flyAmt').value||0)*n : 0;
-  const t = v.reduce((a,b)=>a+b,0)+fly;
-  return {v,fly,t,pp:Math.ceil(t/n),ok:t<=500*n};
+  const t = v.reduce((a,b)=>a+b,0);
+  return {v,t,pp:Math.ceil(t/n),ok:Math.ceil(t/n)<=target(r)};
 }
 
 function renderPicker(){
-  $('picker').innerHTML = ROUTES.map(r=>{const t=totals(r);
-    return `<button type="button" class="pick${t.ok?'':' over'}" data-id="${r.id}" aria-pressed="${r.id===current}"><b>${r.id.toUpperCase()}</b><span>${esc(r.stops.map(s=>PLACES[s[0]].name+' '+s[1]).join(', '))}</span><span class="pp">${fmt(t.pp)}</span></button>`}).join('');
+  $('picker').innerHTML = shown().map(r=>{const t=totals(r);
+    return `<button type="button" class="pick${t.ok?'':' over'}" data-id="${r.id}" aria-pressed="${r.id===current}"><b>${r.id.toUpperCase()}</b><em>${r.d} days</em><span>${esc(r.stops.map(s=>nm(s[0])+' '+s[1]).join(', '))}</span><span class="pp">${fmt(t.pp)}</span></button>`}).join('');
 }
 
 function renderRoute(){
-  const r = ROUTES.find(x=>x.id===current), t = totals(r);
-  const labels = ['Train, coach and ferry','Food','Activities','Reserve and insurance','Accommodation, shared','Local vans, shared'];
-  const rows = labels.map((l,i)=>`<tr><td>${l}</td><td>${fmt(t.v[i])}</td></tr>`).join('') + (t.fly?`<tr><td>Flight home from Penang</td><td>${fmt(t.fly)}</td></tr>`:'');
-  const line = `<li class="end"><i></i>Singapore</li>` + r.stops.map(s=>`<li><i>${s[1]}</i>${esc(PLACES[s[0]].name)}<small>${s[1]} night${s[1]>1?'s':''}</small></li>`).join('') + `<li class="end"><i></i>Home</li>`;
-  $('flyWrap').style.display = r.end==='penang' ? '' : 'none';
+  const r = ROUTES.find(x=>x.id===current), t = totals(r), tg = target(r);
+  const labels = ['Train and coach','Food','Activities','Reserve and insurance','Accommodation, shared','Local vans, shared'];
+  const rows = labels.map((l,i)=>`<tr><td>${l}</td><td>${fmt(t.v[i])}</td></tr>`).join('');
+  const line = `<li class="end"><i></i>Singapore</li>` + r.stops.map(s=>`<li><i>${s[1]}</i>${esc(nm(s[0]))}<small>${s[1]} night${s[1]>1?'s':''}</small></li>`).join('') + `<li class="end"><i></i>Home</li>`;
   $('route').innerHTML = `
     <div class="route-head">
-      <div><h3>Option ${r.id.toUpperCase()}: ${esc(r.name)}</h3><p>${esc(r.tag)}</p></div>
-      <div class="price"><b>${fmt(t.pp)}</b><span>each, ${fmt(t.t)} for ${n}</span><br><span class="badge ${t.ok?'ok':'no'}">${t.ok?'Within the S$500 target':'Above the S$500 target'}</span></div>
+      <div><h3>Option ${r.id.toUpperCase()}: ${esc(r.name)}</h3><p>${r.d} days, ${r.d-1} nights. ${esc(r.tag)}.</p></div>
+      <div class="price"><b>${fmt(t.pp)}</b><span>each, ${fmt(t.t)} for ${n}</span><br><span class="badge ${t.ok?'ok':'no'}">${t.ok?'Within':'Above'} the ${fmt(tg)} target for ${r.d} days</span></div>
     </div>
     <ol class="linemap" aria-label="Stops and nights">${line}</ol>
     <p class="view"><strong>My view.</strong> ${esc(r.view)}</p>
@@ -424,6 +473,7 @@ function renderPlaces(){
 
 function renderSize(){
   $('size').innerHTML = [5,7,8].map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===n}">${x}</button>`).join('');
+  $('len').innerHTML = ['all',4,5,6,7,8].map(x=>`<button type="button" data-len="${x}" aria-pressed="${x===len}">${x==='all'?'All':x}</button>`).join('');
 }
 function renderChecks(){
   const done = store.get('checks',[]);
@@ -433,8 +483,7 @@ function refresh(){renderSize();renderPicker();renderRoute()}
 
 $('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;store.set('n',n);refresh()});
 $('picker').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;current=b.dataset.id;store.set('route',current);history.replaceState(null,'','#route-'+current);refresh()});
-$('fly').addEventListener('change',refresh);
-$('flyAmt').addEventListener('input',refresh);
+$('len').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;len=b.dataset.len==='all'?'all':+b.dataset.len;store.set('len',len);if(!shown().some(r=>r.id===current))current=shown()[0].id;refresh()});
 $('checkList').addEventListener('change',()=>{store.set('checks',[...document.querySelectorAll('#checkList input:checked')].map(i=>+i.dataset.i))});
 
 renderPlaces();renderChecks();refresh();
