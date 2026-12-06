@@ -7,7 +7,7 @@
 <meta name="description" content="Family planning page for seven days in northern Malaysia by train: routes, stays, costs and weather checks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --mist:#eef3ee;      /* page background, morning haze over the fields */
@@ -21,7 +21,7 @@
   --warn-bg:#fff4d6;
   --warn-ink:#6b4700;
   --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -34,7 +34,7 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700;letter-spacing:-.01em}
 h3{font-size:1.25rem;font-weight:700}
 p{margin:0 0 .8em}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-.band{padding:44px 0 8px}
+.band{padding:44px 0 8px;scroll-margin-top:44px}
 .lead{color:var(--soft);max-width:62ch;margin-top:10px}
 
 /* hero */
@@ -51,8 +51,9 @@ p{margin:0 0 .8em}
 
 /* jump links */
 .jump{position:sticky;top:0;z-index:5;background:var(--hill)}
-.jump .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
-.jump a,.jump button{flex:none;color:#fff;text-decoration:none;font:inherit;font-size:.95rem;padding:8px 12px;border-radius:999px;background:none;border:0;cursor:pointer}
+.jump .wrap{display:flex;gap:2px;overflow-x:auto;padding:6px 8px;scrollbar-width:none}
+.jump .wrap::-webkit-scrollbar{display:none}
+.jump a,.jump button{flex:none;color:#fff;text-decoration:none;font:inherit;font-size:.95rem;padding:8px 11px;border-radius:999px;background:none;border:0;cursor:pointer;white-space:nowrap}
 .jump a:hover,.jump button:hover{background:rgba(255,255,255,.14)}
 
 .notice{background:var(--warn-bg);color:var(--warn-ink);border-left:6px solid var(--gold);padding:16px 18px;border-radius:0 10px 10px 0;margin-top:26px}
@@ -65,13 +66,14 @@ p{margin:0 0 .8em}
 .seg button{font:inherit;border:0;background:var(--paper);color:var(--hill);padding:8px 18px;cursor:pointer;font-weight:700}
 .seg button[aria-pressed="true"]{background:var(--hill);color:#fff}
 .ctl-label{font-weight:700;margin-right:8px}
-.fly{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.fly input[type=number]{width:78px;font:inherit;padding:6px 8px;border:1px solid #9fb3a8;border-radius:8px}
+.fly{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.fly span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fly input[type=number]{width:68px;font:inherit;padding:6px 8px;border:1px solid #9fb3a8;border-radius:8px}
 .fly input[type=checkbox]{width:20px;height:20px;accent-color:var(--hill)}
 
 /* route picker */
-.picker{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;margin:0 -18px;scroll-snap-type:x proximity}
-.pick{flex:none;scroll-snap-align:start;min-width:112px;text-align:left;font:inherit;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.pick{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 .pick b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1}
 .pick span{display:block;font-size:.85rem;color:var(--soft);margin-top:4px}
 .pick .pp{font-weight:700;color:var(--ink);font-size:.95rem}
@@ -94,7 +96,7 @@ p{margin:0 0 .8em}
 /* the line map: one stop per stay, nights inside the dot */
 .linemap{list-style:none;display:flex;margin:26px 0 8px;padding:0;position:relative}
 .linemap::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:4px;background:var(--padi);border-radius:2px}
-.linemap li{flex:1;text-align:center;position:relative;font-size:.85rem;line-height:1.25;padding:0 2px}
+.linemap li{flex:1 1 0;min-width:0;text-align:center;position:relative;font-size:.85rem;line-height:1.25;padding:0 2px}
 .linemap i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:var(--hill);color:#fff;font-family:var(--display);font-weight:700;font-size:1.15rem;border:4px solid var(--paper)}
 .linemap li.end i{background:var(--paper);border-color:var(--hill);width:26px;height:26px;margin-top:8px;margin-bottom:16px}
 .linemap small{display:block;color:var(--soft)}
@@ -180,9 +182,9 @@ footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
     <a href="#routes">Routes</a>
-    <a href="#places">Places and stays</a>
+    <a href="#places">Stays</a>
     <a href="#travel">Trains</a>
-    <a href="#checks">Before we pay</a>
+    <a href="#checks">Checklist</a>
     <button type="button" onclick="print()">Print</button>
   </div>
 </nav>
@@ -202,7 +204,7 @@ footer ul{padding-left:18px;margin:8px 0 0;columns:2 280px}
       <div><span class="ctl-label" id="sizeLabel">Travellers</span>
         <span class="seg" role="group" aria-labelledby="sizeLabel" id="size"></span>
       </div>
-      <label class="fly" id="flyWrap"><input type="checkbox" id="fly"> Fly home from Penang, add S$ <input type="number" id="flyAmt" min="0" step="10" value="90" aria-label="Extra cost per person for the flight home"> each</label>
+      <div class="fly" id="flyWrap"><label><span><input type="checkbox" id="fly"> Fly home from Penang</span></label><span>adds S$ <input type="number" id="flyAmt" min="0" step="10" value="90" inputmode="numeric" aria-label="Extra cost per person for the flight home"> each</span></div>
     </div>
 
     <div class="picker" id="picker" role="group" aria-label="Routes"></div>
